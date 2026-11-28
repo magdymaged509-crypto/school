@@ -68,6 +68,24 @@
           <option value="جامعة وخريجين">جامعة وخريجين</option>
         </select>
 
+        <label>أنت من أي مستوى أو خورس؟</label>
+        <select id="regLevel" required>
+          <option value="" disabled selected>اختر المستوى أو الخورس</option>
+          <option value="مستوى تمهيدي A">مستوى تمهيدي A</option>
+          <option value="مستوى تمهيدي B">مستوى تمهيدي B</option>
+          <option value="مستوى أول A">مستوى أول A</option>
+          <option value="مستوى أول B">مستوى أول B</option>
+          <option value="مستوى ثاني">مستوى ثاني</option>
+          <option value="مستوى ثالث">مستوى ثالث</option>
+          <option value="مستوى رابع A">مستوى رابع A</option>
+          <option value="مستوى رابع B">مستوى رابع B</option>
+          <option value="خورس أول">خورس أول</option>
+          <option value="خورس ثاني">خورس ثاني</option>
+          <option value="خورس ثالث">خورس ثالث</option>
+          <option value="خورس رابع">خورس رابع</option>
+          <option value="خورس خامس">خورس خامس</option>
+        </select>
+
         <!-- يظهر للولد فقط ويختفي للبنت -->
         <div id="rankFieldGroup">
           <label>الرتبة الشماسية</label>
@@ -101,8 +119,8 @@
         <input type="file" id="regPhoto" accept="image/*">
         <img id="regPreview" style="display:none; width:75px; height:75px; border-radius:50%; object-fit:cover; margin:6px auto; border:2px solid var(--gold);">
 
-        <label style="display:flex; gap:8px; align-items:flex-start; font-weight:normal; color:var(--text);">
-          <input type="checkbox" id="regConsent" style="width:auto; margin:3px 0 0;">
+        <label style="display:flex; gap:8px; align-items:flex-start; font-weight:normal;">
+          <input type="checkbox" id="regConsent" style="width:auto; min-height:0; margin:5px 0 0;">
           <span>أوافق (أو يوافق ولي أمري) على حفظ بياناتي وصورتي لاستخدام المدرسة فقط في الحضور والنقاط والتواصل.</span>
         </label>
         <button type="button" class="btn btn-gold" onclick="registerStudent()">إرسال طلب التسجيل ✓</button>
@@ -125,6 +143,23 @@
           <option value="إعدادي">إعدادي</option>
           <option value="ثانوي">ثانوي</option>
           <option value="جامعة وخريجين">جامعة وخريجين</option>
+        </select>
+        <label>أنت من أي مستوى أو خورس؟</label>
+        <select id="googleRegLevel" required>
+          <option value="" disabled selected>اختر المستوى أو الخورس</option>
+          <option value="مستوى تمهيدي A">مستوى تمهيدي A</option>
+          <option value="مستوى تمهيدي B">مستوى تمهيدي B</option>
+          <option value="مستوى أول A">مستوى أول A</option>
+          <option value="مستوى أول B">مستوى أول B</option>
+          <option value="مستوى ثاني">مستوى ثاني</option>
+          <option value="مستوى ثالث">مستوى ثالث</option>
+          <option value="مستوى رابع A">مستوى رابع A</option>
+          <option value="مستوى رابع B">مستوى رابع B</option>
+          <option value="خورس أول">خورس أول</option>
+          <option value="خورس ثاني">خورس ثاني</option>
+          <option value="خورس ثالث">خورس ثالث</option>
+          <option value="خورس رابع">خورس رابع</option>
+          <option value="خورس خامس">خورس خامس</option>
         </select>
         <button type="button" class="btn btn-gold" onclick="saveGoogleStudent()">حفظ الحساب وإرسال طلب التسجيل ✓</button>
         <button type="button" class="btn btn-outline" onclick="switchAuthTab('login')">رجوع</button>
@@ -179,16 +214,6 @@
         <span class="icon">🥇</span>
         <strong>لوحة الصدارة</strong>
         <small>ترتيب ونقاط جميع الطلاب</small>
-      </div>
-      <div class="grid-box" onclick="showScreen('voiceScreen')">
-        <span class="icon">🎙️</span>
-        <strong>التسميع الصوتي</strong>
-        <small>سجّل لحن أو مزمور للخادم</small>
-      </div>
-      <div class="grid-box" onclick="openMaterials()">
-        <span class="icon">📚</span>
-        <strong>المناهج (PDF)</strong>
-        <small>الألحان والطقس والقبطي</small>
       </div>
       <div class="grid-box" onclick="openAssistant()" style="grid-column:1 / -1;">
         <span class="icon">🤖</span>
@@ -254,32 +279,7 @@
     </div>
   </div>
 
-  <!-- 7. شاشة التسميع الصوتي -->
-  <div id="voiceScreen" class="screen">
-    <button type="button" class="back-btn" onclick="showScreen('homeScreen')">→ رجوع</button>
-    <div class="card">
-      <h3>🎙️ التسميع الصوتي للألحان والمزامير</h3>
-      <label>اكتب اسم اللحن أو المزمور اللي هتسمعه:</label>
-      <input type="text" id="voiceTitleInput" placeholder="مثال: مزمور 150 أو لحن إبؤرو">
-      <div style="display:flex; gap:8px;">
-        <button type="button" id="btnRecStart" class="btn" onclick="startRecording()">⏺ بدء التسجيل</button>
-        <button type="button" id="btnRecStop" class="btn btn-outline" onclick="stopRecording()" disabled>⏹ إيقاف</button>
-      </div>
-      <audio id="voiceAudioPreview" controls hidden style="width:100%; margin-top:10px;"></audio>
-      <button type="button" id="btnRecSend" class="btn btn-gold" onclick="sendVoiceSubmission()" hidden>إرسال للخادم ✓</button>
-      <div id="voiceStatusMsg" class="status-msg"></div>
-    </div>
-  </div>
-
-  <!-- 8. شاشة المناهج PDF -->
-  <div id="materialsScreen" class="screen">
-    <button type="button" class="back-btn" onclick="showScreen('homeScreen')">→ رجوع</button>
-    <div class="card">
-      <h3>📚 المناهج والألحان (PDF)</h3>
-      <div id="materialsContainer">جاري التحميل...</div>
-    </div>
-  </div>
-
+  <!-- 9. لوحة تحكم الخدام (Admin) -->
   <!-- شاشة المساعد الذكي -->
   <div id="assistantScreen" class="screen">
     <button type="button" class="back-btn" onclick="showScreen('homeScreen')">→ رجوع</button>
@@ -295,7 +295,6 @@
     </div>
   </div>
 
-  <!-- 9. لوحة تحكم الخدام (Admin) -->
   <div id="adminScreen" class="screen">
     <button type="button" class="back-btn" onclick="showScreen('authScreen')">→ خروج للرئيسية</button>
 
@@ -344,29 +343,6 @@
         <div id="adminStudentsContainer" style="margin-top:10px;"></div>
       </div>
 
-      <!-- التسميعات الصوتية الواردة -->
-      <div class="card">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <h3>🎙️ تسميعات الطلاب</h3>
-          <button type="button" class="btn btn-outline btn-sm" onclick="loadAdminVoices()">تحديث</button>
-        </div>
-        <div id="adminVoicesContainer" style="margin-top:10px;"></div>
-      </div>
-
-      <!-- رفع وإدارة ملفات PDF -->
-      <div class="card">
-        <h3>📚 رفع وإدارة المناهج (PDF)</h3>
-        <input type="text" id="pdfTitleInput" placeholder="عنوان المنهج أو اللحن">
-        <input type="file" id="pdfFileInput" accept=".pdf,image/*">
-        <button type="button" class="btn btn-gold" onclick="uploadPdfMaterial()">رفع الملف</button>
-        <div id="pdfUploadMsg" class="status-msg"></div>
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:14px; border-top:1px solid #eee; padding-top:10px;">
-          <strong style="font-size:13px; color:var(--primary);">الملفات المرفوعة حالياً:</strong>
-          <button type="button" class="btn btn-outline btn-sm" onclick="loadAdminMaterials()">تحديث</button>
-        </div>
-        <div id="adminMaterialsContainer" style="margin-top:8px;"></div>
-      </div>
-
       <!-- إرسال إشعار -->
       <div class="card">
         <h3>🔔 إرسال إشعار للطلاب</h3>
@@ -377,7 +353,8 @@
       </div>
     </div>
   </div>
-  <footer style="text-align:center; font-size:11px; color:var(--muted); margin-top:24px;">تصميم وتطوير: مجدي ماجد</footer>
+
+  <footer class="creator-credit">تصميم وتطوير: مجدي ماجد<br>مساعد: ابانوب عصام<br><span dir="ltr">@Magdy&amp;Abanoub</span></footer>
 </div>
 
 <!-- المكتبات الخارجية -->
@@ -386,4 +363,4 @@
 <script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 <script type="module" src="script.js"></script>
 </body>
-</html>
+      </html>
