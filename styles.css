@@ -1,0 +1,89 @@
+:root {
+  --bg: #faf6f0;
+  --primary: #5c1a24;
+  --primary-dark: #3d0f16;
+  --gold: #c59b27;
+  --gold-light: #f3e5c0;
+  --card: #ffffff;
+  --text: #2e1a12;
+  --muted: #7a6658;
+}
+
+* { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+body { margin: 0; background: #ede5d8; color: var(--text); display: flex; justify-content: center; }
+.app-container { width: 100%; max-width: 440px; min-height: 100vh; background: var(--bg); padding: 14px 14px 60px; box-shadow: 0 0 25px rgba(0,0,0,0.08); }
+
+/* الشريط العلوي */
+.top-bar { text-align: center; padding: 12px 10px; background: linear-gradient(135deg, var(--primary-dark), var(--primary)); color: #fff; border-radius: 0 0 22px 22px; margin: -14px -14px 16px; border-bottom: 3px solid var(--gold); }
+.cross-emblem { width: 64px; height: 64px; margin: 0 auto 6px; border-radius: 50%; border: 2px solid var(--gold); display: block; object-fit: cover; cursor: pointer; background: #fff; }
+.top-bar h1 { margin: 0; font-size: 17px; color: #fff8e7; }
+.top-bar p { margin: 3px 0 8px; font-size: 11px; color: #e6d3a7; }
+.admin-btn-top { background: rgba(255,255,255,0.12); border: 1px solid rgba(197,155,39,0.5); color: #f6e2a6; padding: 4px 12px; border-radius: 20px; font-size: 11px; cursor: pointer; }
+
+.screen { display: none; animation: fadeIn 0.25s ease; }
+.screen.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+[hidden] { display: none !important; }
+
+/* الكروت والأزرار */
+.card { background: var(--card); padding: 16px; border-radius: 16px; box-shadow: 0 3px 12px rgba(92,26,36,0.06); margin-bottom: 12px; border: 1px solid rgba(197,155,39,0.2); }
+.btn { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: #fff; border: none; padding: 12px; width: 100%; border-radius: 11px; font-weight: bold; font-size: 14px; cursor: pointer; margin-top: 8px; }
+.btn-gold { background: linear-gradient(135deg, #d4aa36, #b08519); color: #fff; }
+.btn-outline { background: transparent; border: 1.5px solid var(--primary); color: var(--primary); }
+.btn-sm { width: auto; padding: 6px 12px; font-size: 12px; margin: 0; }
+.btn-wa { background: #25D366; color: #fff; width: auto; padding: 6px 12px; font-size: 12px; margin: 0; display: inline-flex; align-items: center; gap: 4px; text-decoration: none; border-radius: 8px; font-weight: bold; }
+.btn-danger { background: #b33939; color: #fff; width: auto; padding: 6px 12px; font-size: 12px; margin: 0; }
+.back-btn { background: var(--gold-light); color: var(--primary-dark); border: none; padding: 7px 14px; border-radius: 9px; font-weight: bold; cursor: pointer; margin-bottom: 12px; font-size: 13px; }
+
+/* الحقول واختيار ولد/بنت */
+.tabs { display: flex; gap: 8px; background: #efe7da; padding: 4px; border-radius: 12px; margin-bottom: 14px; }
+.tabs button { flex: 1; margin: 0; padding: 9px; border-radius: 9px; border: none; font-weight: bold; cursor: pointer; background: transparent; color: var(--muted); }
+.tabs button.active-tab { background: var(--primary); color: #fff; }
+
+.gender-switch { display: flex; gap: 10px; margin-bottom: 12px; }
+.gender-option { flex: 1; padding: 10px; border: 2px solid #e0d5c3; border-radius: 12px; text-align: center; font-weight: bold; cursor: pointer; background: #fcfaf7; color: var(--muted); }
+.gender-option.selected { border-color: var(--gold); background: #fff9eb; color: var(--primary); box-shadow: 0 2px 8px rgba(197,155,39,0.2); }
+
+label { display: block; font-size: 12px; font-weight: bold; color: var(--primary); margin: 8px 0 4px; }
+input, select { width: 100%; padding: 11px; border: 1px solid #d9cbb8; border-radius: 10px; font-size: 14px; background: #fff; margin-bottom: 6px; outline: none; }
+input:focus, select:focus { border-color: var(--gold); }
+.password-field { position: relative; }
+.password-field input { padding-left: 66px; }
+.password-toggle { position: absolute; left: 8px; top: 5px; height: 36px; padding: 0 8px; border: 0; background: transparent; color: var(--primary); font-size: 12px; font-weight: bold; cursor: pointer; }
+.google-btn { display: flex; align-items: center; justify-content: center; gap: 9px; }
+.google-logo { width: 20px; height: 20px; flex: 0 0 20px; }
+
+/* كارنيه الشماس الرقمي */
+.deacon-id-card { position: relative; background: linear-gradient(145deg, #fffdf9, #f7eedc); border: 2px solid var(--gold); border-radius: 18px; padding: 16px; margin-bottom: 14px; box-shadow: 0 6px 18px rgba(92,26,36,0.12); overflow: hidden; }
+.deacon-id-card::before { content: "✝"; position: absolute; left: -10px; bottom: -25px; font-size: 110px; color: rgba(197,155,39,0.08); pointer-events: none; }
+.id-card-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px dashed var(--gold); padding-bottom: 8px; margin-bottom: 12px; }
+.id-card-header span { font-size: 11px; font-weight: bold; color: var(--primary); }
+.download-card-btn { background: var(--primary); color: var(--gold); border: 1px solid var(--gold); width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; font-size: 15px; font-weight: bold; }
+.id-card-body { display: flex; align-items: center; gap: 12px; }
+.id-student-photo { width: 68px; height: 68px; border-radius: 50%; border: 2.5px solid var(--gold); object-fit: cover; background: #fff; flex-shrink: 0; }
+.id-student-info { flex: 1; }
+.id-student-info h3 { margin: 0 0 4px; font-size: 16px; color: var(--primary-dark); }
+.id-student-info p { margin: 2px 0; font-size: 12px; color: var(--muted); }
+.id-qr-section { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(197,155,39,0.25); }
+.id-code-badge { font-family: monospace; font-size: 17px; font-weight: bold; letter-spacing: 2px; background: var(--primary); color: #fff; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--gold); }
+.id-points-pill { background: var(--gold-light); color: var(--primary-dark); padding: 6px 12px; border-radius: 20px; font-weight: bold; font-size: 13px; }
+
+/* الـ 6 خانات (2 في كل صف) */
+.menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.grid-box { background: #fff; border: 1px solid rgba(197,155,39,0.3); border-radius: 16px; padding: 16px 10px; text-align: center; cursor: pointer; box-shadow: 0 3px 10px rgba(0,0,0,0.04); transition: 0.2s; position: relative; }
+.grid-box:hover { transform: translateY(-2px); border-color: var(--gold); }
+.grid-box .icon { font-size: 28px; display: block; margin-bottom: 6px; }
+.grid-box strong { font-size: 13px; color: var(--primary-dark); display: block; }
+.grid-box small { font-size: 10px; color: var(--muted); }
+
+/* الأختام ولوحة الصدارة */
+.stamps-row { display: flex; justify-content: space-around; margin: 14px 0; }
+.stamp { width: 62px; height: 62px; border-radius: 50%; border: 2px dashed var(--gold); display: grid; place-items: center; font-size: 11px; font-weight: bold; text-align: center; color: var(--muted); }
+.stamp.done { background: var(--gold); color: #fff; border-style: solid; }
+
+.leader-item { display: flex; align-items: center; gap: 10px; padding: 10px; border-bottom: 1px solid #f0e8da; }
+.leader-rank { width: 32px; height: 32px; border-radius: 50%; background: var(--gold-light); color: var(--primary); font-weight: bold; display: grid; place-items: center; font-size: 13px; flex-shrink: 0; }
+.leader-item.top-1 .leader-rank { background: #ffd700; }
+.leader-item.me { background: #fff9e6; border-radius: 10px; }
+
+.status-msg { font-size: 12px; color: var(--primary); margin-top: 8px; text-align: center; font-weight: bold; }
